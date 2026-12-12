@@ -30,6 +30,15 @@ export default function ValidateBi(){
                 body: fd,
             });
 
+            if(response.status === 429){
+                setResult({
+                    is_valid: false,
+                    message: "Muitas tentativas. Espere 1 minuto e tenta de novo."
+                });
+                setLoading(false);
+                return;
+            }
+
             const data=await response.json();
             setResult(data);
         } catch(e){
@@ -76,7 +85,11 @@ export default function ValidateBi(){
                 {result && (
                     <div className={`mt-6 p-4 rounded-lg ${result.is_valid ? 'bg-green-50 border border-gree-200': 'bg-red-50 border border-red-200'}`}>
                         <p className={`font-bold text-lg ${result.is_valid ? 'text-green-700' : 'text-red-700'}`}>
-                            {result.is_valid ? 'BI Válido' : 'BI Inválido'}
+                            {result.message?.includes("Muitas tentativas. Espere 1 minuto e tenta de novo.")
+                            ? 'Muitas tentativas. Espere 1 minuto e tenta de novo.'
+                            :result.is_valid 
+                            ? 'BI Válido' 
+                            : 'BI Inválido'}
                         </p>
                         {result.is_valid && result.details && (
                             <div className="mt-2 text-sm text-gray-700 space-y-1">
