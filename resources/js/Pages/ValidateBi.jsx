@@ -85,6 +85,7 @@ export default function ValidateBi(){
                                 <p><b>Sequência:</b> {result.details.sequencia}</p>
                             </div>
                         )}
+                        {!result.is_valid && <p className="mt-2 text-sm text-gray-700"><b>Província tentada:</b> {PROVINCIAS[bi.slice(9, 11)] || bi.slice(9, 11)}</p>}
                         {!result.is_valid && result.errors && (
                             <ul className="mt-2 text-sm text-red-600 list-disc pl-5">
                                 {(Array.isArray(result.errors) ? result.errors : Object.values(result.errors).flat()).map((err, i) => <li key={i}>{err}</li>)}
