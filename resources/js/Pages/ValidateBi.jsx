@@ -91,6 +91,34 @@ export default function ValidateBi(){
                         :loading ? 'A validar...'
                         : 'Validar BI'}
                     </button>
+
+                    <div style={{display:'flex', gap:'10px', marginTop:'10px'}}>
+                        <button 
+                            type="button"
+                            onClick={()=>{
+                                if(!result) return;
+                                navigator.clipboard.writeText(`BI ${bi} - ${result.is_valid ? 'Válido' : 'Inválido'}`);
+                                alert("Copiado");
+                            }}
+                            disabled={!result}
+                            style={{flex:1, padding:'12px', backgroundColor:'#e5e7eb', color:'black', fontWeight:'bold', border:'none', borderRadius:'10px', cursor:'pointer'}}
+                        >
+                            Copiar
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={()=>{
+                                setBi("");
+                                setResult(null);
+                                setCountdown(0);
+                            }}
+                            style={{flex:1, padding:'12px', backgroundColor:'#fee2e2', color:'black', fontWeight:'bold', border:'none', borderRadius:'10px', cursor:'pointer'}}
+                        
+                        >
+                            Limpar
+                        </button>
+                    </div>
                 </form>
 
                 {result && (
