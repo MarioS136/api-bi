@@ -1,6 +1,14 @@
 import {useState} from 'react';
 import { Head } from '@inertiajs/react';
 
+const PROVINCIAS={
+    LA:'Luanda', BG:'Benguela', BE:'Bengo', BI:'Bié', CB:'Cabinda',
+    KN:'Cuanza Norte', KS:'Cuanza Sul', CU:'Cunene', HL:'Huíla', HM:'Huambo',
+    LN:'Lunda Norte', LS:'Lunda Sul', MJ:'Malanje', MX:'Moxico', NB:'Namibe',
+    UI:'Uíge', ZA:'Zaíre', IB:'Icolo e Bengo', CD:'Cuando', CG:'Cubango',
+    ML:'Moxico Leste'
+};
+
 export default function ValidateBi(){
     const [bi, setBi]=useState('');
     const [result, setResult]=useState(null);
@@ -73,7 +81,7 @@ export default function ValidateBi(){
                         {result.is_valid && result.details && (
                             <div className="mt-2 text-sm text-gray-700 space-y-1">
                                 <p><b>Número:</b> {result.details.numero}</p>
-                                <p><b>Província:</b> {result.details.codigo_provincia}</p>
+                                <p><b>Província:</b> {PROVINCIAS[result.details.codigo_provincia] || result.details.codigo_provincia}</p>
                                 <p><b>Sequência:</b> {result.details.sequencia}</p>
                             </div>
                         )}
