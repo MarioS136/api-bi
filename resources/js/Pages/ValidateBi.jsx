@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import { Head } from '@inertiajs/react';
 
 const PROVINCIAS={
@@ -13,6 +13,13 @@ export default function ValidateBi(){
     const [bi, setBi]=useState('');
     const [result, setResult]=useState(null);
     const [loading, setLoading]=useState(false);
+    const [countdown, setCountdown]=useState(0);
+
+    useEffect(()=>{
+        if(countdown<=0) return;
+        const timer=setTimeout(()=>setCountdown(countdown-1), 1000);
+        return ()=>clearTimeout(timer);
+    }, [countdown]);
 
     const handleSubmit=async(e)=>{
         e.preventDefault();
@@ -35,6 +42,7 @@ export default function ValidateBi(){
                     is_valid: false,
                     message: "Muitas tentativas. Espere 1 minuto e tenta de novo."
                 });
+                setCountdown(60);
                 setLoading(false);
                 return;
             }
@@ -66,7 +74,7 @@ export default function ValidateBi(){
                     />
                     <button
                         type="submit"
-                        disabled={loading}
+                        disabled={loading || countdown > 0}
                         style={{
                             width:'100%',
                             backgroundColor: '#2563eb',
@@ -78,7 +86,10 @@ export default function ValidateBi(){
                             cursor: 'pointer'
                         }}
                     >
-                        {loading ? 'A validar...': 'Validar BI'}
+                        {countdown > 0
+                        ? `Aguardando ${countdown}s`
+                        :loading ? 'A validar...'
+                        : 'Validar BI'}
                     </button>
                 </form>
 
