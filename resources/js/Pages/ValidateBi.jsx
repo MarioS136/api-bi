@@ -14,6 +14,7 @@ export default function ValidateBi(){
     const [result, setResult]=useState(null);
     const [loading, setLoading]=useState(false);
     const [countdown, setCountdown]=useState(0);
+    const [copied, setCopied]=useState(false);
 
     useEffect(()=>{
         if(countdown<=0) return;
@@ -98,12 +99,13 @@ export default function ValidateBi(){
                             onClick={()=>{
                                 if(!result) return;
                                 navigator.clipboard.writeText(`BI ${bi} - ${result.is_valid ? 'Válido' : 'Inválido'}`);
-                                alert("Copiado");
+                                setCopied(true);
+                                setTimeout(() => setCopied(false), 2000)
                             }}
                             disabled={!result}
                             style={{flex:1, padding:'12px', backgroundColor:'#e5e7eb', color:'black', fontWeight:'bold', border:'none', borderRadius:'10px', cursor:'pointer'}}
                         >
-                            Copiar
+                            {copied ? 'Copiado' : 'Copiar'}
                         </button>
 
                         <button
