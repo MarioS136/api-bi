@@ -1,0 +1,90 @@
+import {useState} from 'react';
+import { Head } from '@inertiajs/react';
+
+export default function ValidateBi(){
+    const [bi, setBi]=useState('');
+    const [result, setResult]=useState(null);
+    const [loading, setLoading]=useState(false);
+
+    const handleSubmit=async(e)=>{
+        e.preventDefault();
+        setLoading(true);
+        setResult(null);
+
+        try{
+            const fd=new FormData();
+            fd.append('bi', bi);
+
+            const response=await fetch('/api/v1/validate-bi', {
+                method:'POST',
+                headers:{
+                    },
+                body: fd,
+            });
+
+            const data=await response.json();
+            setResult(data);
+        } catch(e){
+            console.error('ERRO REAL DO FETCH:', e)
+            setResult({is_valid: false, errors: ['Erro ao ligar à API' + e.message] });
+        }
+
+        setLoading(false);
+    };
+
+    return(
+        <div className="min-h-screen flex items-center justify-center bg-gray-100 p-r">
+            <Head title="validar BI" />
+            <div className="bg-white p-8 rounded-2x1 shadow-lg w-full max-w-md">
+                <h1 className="text-2x1 font-bold textcenter mb-1">Validar BI Angolano</h1>
+                <p className="text-gray-500 text-center text-sm mb-6">Ex: 004123456LA041</p>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <input
+                        value={bi}
+                        onChange={(e) => setBi(e.target.value.toUpperCase())}
+                        placeholder="Escreve o BI aqui"
+                        className="w-full border rounded-lg p-3 uppercase focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        maxLength={14}
+                    />
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        style={{
+                            width:'100%',
+                            backgroundColor: '#2563eb',
+                            color: 'white',
+                            fontWeight: 'bold',
+                            padding: '12px',
+                            borderRadius: '10px',
+                            border: 'none',
+                            cursor: 'pointer'
+                        }}
+                    >
+                        {loading ? 'A validar...': 'Validar BI'}
+                    </button>
+                </form>
+
+                {result && (
+                    <div className={`mt-6 p-4 rounded-lg ${result.is_valid ? 'bg-green-50 border border-gree-200': 'bg-red-50 border border-red-200'}`}>
+                        <p className={`font-bold text-lg ${result.is_valid ? 'text-green-700' : 'text-red-700'}`}>
+                            {result.is_valid ? 'BI Válido' : 'BI Inválido'}
+                        </p>
+                        {result.is_valid && result.details && (
+                            <div className="mt-2 text-sm text-gray-700 space-y-1">
+                                <p><b>Número:</b> {result.details.numero}</p>
+                                <p><b>Província:</b> {result.details.codigo_provincia}</p>
+                                <p><b>Sequência:</b> {result.details.sequencia}</p>
+                            </div>
+                        )}
+                        {!result.is_valid && result.errors && (
+                            <ul className="mt-2 text-sm text-red-600 list-disc pl-5">
+                                {(Array.isArray(result.errors) ? result.errors : Object.values(result.errors).flat()).map((err, i) => <li key={i}>{err}</li>)}
+                            </ul>
+                        )}
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}

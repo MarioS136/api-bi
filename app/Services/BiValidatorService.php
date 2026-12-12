@@ -11,7 +11,7 @@ class BiValidatorService
 
         $errors=[];
         if(strlen($bi) != 14){
-            $errors[]="O BI deve ter 144 caracteres";
+            $errors[]="O BI deve ter 14 caracteres";
         }
         if(!preg_match('/^[0-9]{9}[A-Z]{2}[0-9]{3}$/', $bi)){
             $erros[]="Formato inválido. Esperando: 9 digitdos + 2letras + 3 digitos";

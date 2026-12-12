@@ -24,4 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/validar-bi', function(){
+    return Inertia::render('ValidateBi');
+});
+
 require __DIR__.'/auth.php';
