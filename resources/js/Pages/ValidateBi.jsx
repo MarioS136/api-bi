@@ -15,6 +15,7 @@ export default function ValidateBi(){
     const [loading, setLoading]=useState(false);
     const [countdown, setCountdown]=useState(0);
     const [copied, setCopied]=useState(false);
+    
 
     useEffect(()=>{
         if(countdown<=0) return;
